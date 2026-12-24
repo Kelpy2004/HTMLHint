@@ -32,4 +32,19 @@ describe('Rule: h1-require', () => {
     expect(messages[0].rule.id).toBe(ruleId)
     expect(messages[0].message).toBe('<h1> tag must not be empty.')
   })
+
+  it('should not report an error when <h1> contains an image with alt text', () => {
+    const code =
+      '<html><body><h1><a href="/"><img src="logo.png" alt="Logo"></a></h1></body></html>'
+    const messages = HTMLHint.verify(code, { [ruleId]: true })
+    expect(messages.length).toBe(0)
+  })
+
+  it('should report an error when <h1> only contains an image without alt text', () => {
+    const code =
+      '<html><body><h1><img src="a.png"><img src="b.png" alt=""></h1></body></html>'
+    const messages = HTMLHint.verify(code, { [ruleId]: true })
+    expect(messages.length).toBe(1)
+    expect(messages[0].message).toBe('<h1> tag must not be empty.')
+  })
 })

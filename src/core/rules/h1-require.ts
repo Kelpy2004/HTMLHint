@@ -23,6 +23,11 @@ export default {
         hasH1InBody = true
         currentH1Event = event
         h1IsEmpty = true // Assume empty until we find content
+      } else if (tagName === 'img' && currentH1Event) {
+        // The alt text of an image is content too
+        if (parser.getMapAttrs(event.attrs).alt?.trim()) {
+          h1IsEmpty = false
+        }
       }
     }
 
